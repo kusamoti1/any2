@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f6f3" />
+  <title>Any Planner</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <div class="day-number" id="dayNumber">14</div>
+        <div class="day-caption" id="dayCaption">2026年3月14日(土)</div>
+        <button class="today-chip" id="todayJump">今日</button>
+      </div>
+      <div class="top-right">
+        <div class="month-title" id="monthTitle">2026 3月</div>
+        <div class="stats-mini"><span id="unfinishedCount">未完了 0件</span><span id="finishedCount">完了 0件</span></div>
+        <div class="nav-pills">
+          <button class="pill" id="prevDay">前日</button>
+          <button class="pill active" id="todayPill">今日</button>
+          <button class="pill" id="nextDay">翌日</button>
+          <button class="pill" id="monthToggle">月</button>
+          <button class="pill" id="settingsToggle">設定</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="week-strip" id="weekStrip"></section>
+
+    <main class="main-grid">
+      <section class="surface timeline-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-label">TIMELINE</div>
+            <h2>今日の流れ</h2>
+          </div>
+          <button class="fab-inline" id="addScheduled">＋ 予定</button>
+        </div>
+        <div class="focus-card" id="focusCard"></div>
+        <div id="timelineList" class="timeline-list"></div>
+      </section>
+
+      <section class="surface later-panel">
+        <div class="sheet-handle"></div>
+        <div class="section-head">
+          <div>
+            <div class="section-label">LATER LIST</div>
+            <h2>あとでやる</h2>
+            <p class="muted">まずはここに入れて、必要なものだけ予定に移します</p>
+          </div>
+          <button class="fab" id="addLater">＋</button>
+        </div>
+        <div class="quick-row">
+          <button class="pill active" data-place="today">今日</button>
+          <button class="pill" data-place="tomorrow">明日</button>
+          <button class="pill" data-place="tonight">今夜</button>
+        </div>
+        <input id="laterSearch" class="search" placeholder="Inboxを検索" />
+        <div id="laterList" class="later-list"></div>
+      </section>
+    </main>
+
+    <section id="monthPanel" class="overlay hidden">
+      <div class="modal surface">
+        <div class="modal-head">
+          <h3>月表示</h3>
+          <button class="ghost" data-close="monthPanel">閉じる</button>
+        </div>
+        <div class="calendar-head">
+          <button class="ghost" id="prevMonth">←</button>
+          <div id="calendarTitle"></div>
+          <button class="ghost" id="nextMonth">→</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+
+    <section id="settingsPanel" class="overlay hidden">
+      <div class="modal surface">
+        <div class="modal-head">
+          <h3>設定</h3>
+          <button class="ghost" data-close="settingsPanel">閉じる</button>
+        </div>
+        <label class="setting-row"><span>夜の既定時刻</span><input id="tonightTime" type="time" value="20:00" /></label>
+        <label class="setting-row"><span>朝の既定時刻</span><input id="morningTime" type="time" value="09:00" /></label>
+        <label class="setting-row"><span>週の開始</span>
+          <select id="weekStart"><option value="0">日曜</option><option value="1">月曜</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section id="taskPanel" class="overlay hidden">
+      <div class="modal surface editor-modal">
+        <div class="editor-head">
+          <button class="ghost" data-close="taskPanel">×</button>
+          <div class="editor-title-wrap">
+            <div class="editor-status" id="editorStatus">あとで</div>
+            <h3 id="editorTitle">タスクを追加</h3>
+          </div>
+          <button class="save-pill" id="saveTask">保存</button>
+        </div>
+        <div class="editor-body">
+          <input id="taskTitle" class="title-input" placeholder="タイトル" />
+          <textarea id="taskNote" class="note-input" placeholder="メモ"></textarea>
+          <div class="editor-row split">
+            <label><span>日付</span><input id="taskDate" type="date" /></label>
+            <label><span>時刻</span><input id="taskTime" type="time" /></label>
+          </div>
+          <div class="editor-row quick-times">
+            <button class="chip" data-time="09:00">朝</button>
+            <button class="chip" data-time="12:30">昼</button>
+            <button class="chip" data-time="17:30">夕方</button>
+            <button class="chip" data-time="20:00">夜</button>
+          </div>
+          <label class="setting-row inline-toggle"><span>あとでに入れる</span><input id="taskIsLater" type="checkbox" /></label>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
